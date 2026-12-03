@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEXDATA — Consultoría de Proyectos y Automatización</title>
+<meta name="description" content="MEXDATA diseña soluciones de inteligencia de negocios, automatización y desarrollo para transformar datos en decisiones claras.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0D0F12">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="MEXDATA — Consultoría de Proyectos y Automatización">
+<meta property="og:description" content="Inteligencia de negocios, automatización y soluciones tecnológicas a la medida.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root[data-theme="dark"] {
+    --bg-pure: #000000;
+    --bg-carbon: #0D0F12;
+    --card-bg: rgba(18, 20, 26, 0.75);
+    --card-hover: rgba(28, 32, 42, 0.9);
+    --line: rgba(255, 255, 255, 0.1);
+    --line-active: #00FF66;
+    --text-main: #F8FAFC;
+    --text-muted: #94A3B8;
+    --accent-primary: #00FF66;
+    --shadow-custom: 0 0 25px rgba(0, 255, 102, 0.15);
+    --nav-bg: rgba(0, 0, 0, 0.85);
+    --menu-bg: #0D0F12;
+    --badge-bg: #0D0F12;
+    --font-main: 'Inter', sans-serif;
+  }
+
+  :root[data-theme="light"] {
+    --bg-pure: #F4F5F7;
+    --bg-carbon: #FFFFFF;
+    --card-bg: #FFFFFF;
+    --card-hover: #FFFFFF;
+    --line: #E2E8F0;
+    --line-active: #059669;
+    --text-main: #0B192C;
+    --text-muted: #626D79;
+    --accent-primary: #059669;
+    --shadow-custom: 0 10px 30px -5px rgba(15, 44, 89, 0.06);
+    --nav-bg: rgba(244, 245, 247, 0.88);
+    --menu-bg: #E5E7EB;
+    --badge-bg: #F8FAFC;
+    --font-main: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  
+  html, body {
+    min-height: 100vh;
+    background: var(--bg-pure);
+    color: var(--text-main);
+    font-family: var(--font-main);
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    position: relative;
+    transition: background 0.4s ease, color 0.4s ease;
+  }
+
+  :root[data-theme="dark"] body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: 
+      radial-gradient(circle at 85% 15%, rgba(0, 255, 102, 0.04) 0%, transparent 40%),
+      radial-gradient(circle at 15% 85%, rgba(13, 15, 18, 0.95) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 40px; width: 100%; position: relative; z-index: 2; }
+
+  header {
+    position: sticky; top: 0; z-index: 1000;
+    background: var(--nav-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--line);
+    height: 180px; 
+    width: 100%;
+    display: flex;
+    align-items: center;
+    transition: background 0.3s ease, border-color 0.3s ease;
+  }
+
+  .header-wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; width: 100%; }
+
+  nav { display: flex; align-items: center; justify-content: space-between; width: 100%; position: relative; }
+
+  /* LOGO — integración limpia sin caja, usa variantes claro/oscuro reales */
+  .brand-logo-wrap {
+    display: flex; align-items: center; justify-content: center;
+    background: transparent; border: none; box-shadow: none;
+    padding: 0; height: 100%; cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .brand-logo-wrap:hover { transform: translateY(-2px); }
+
+  .brand-logo-wrap img {
+    height: 32px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+  }
+
+  .brand-logo-wrap img.logo-dark { display: none; }
+  .brand-logo-wrap img.logo-light { display: block; }
+  :root[data-theme="dark"] .brand-logo-wrap img.logo-light { display: none; }
+  :root[data-theme="dark"] .brand-logo-wrap img.logo-dark { display: block; }
+
+  footer .brand-logo-wrap img { height: 30px; }
+
+  @media(max-width: 992px){
+    .brand-logo-wrap img { height: 30px; }
+  }
+
+  .nav-menu {
+    display: flex; gap: 6px; background: var(--menu-bg); padding: 4px; 
+    border-radius: 100px; border: 1px solid var(--line); transition: background 0.3s ease;
+  }
+  .nav-btn {
+    background: transparent; border: none; color: var(--text-muted); padding: 8px 20px;
+    border-radius: 100px; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.25s ease;
+    font-family: var(--font-main);
+  }
+  .nav-btn:hover { color: var(--text-main); transform: scale(1.03); }
+  .nav-btn.active { background: var(--bg-carbon); color: var(--text-main); font-weight: 700; border: 1px solid var(--line); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+  
+  .cta-desktop-group { display: flex; align-items: center; gap: 10px; }
+
+  .cta-btn {
+    background: var(--accent-primary); color: #000000; border: none; padding: 10px 24px; border-radius: 10px;
+    font-weight: 700; font-size: 14px; cursor: pointer; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: var(--shadow-custom);
+  }
+  :root[data-theme="light"] .cta-btn { color: #FFFFFF; background: #0F2C59; }
+  :root[data-theme="light"] .cta-btn:hover { background: #059669; transform: translateY(-2px); }
+  :root[data-theme="dark"] .cta-btn:hover { transform: translateY(-2px); background: #1ff873; box-shadow: 0 0 30px rgba(0, 255, 102, 0.4); }
+
+  .theme-toggle-btn {
+    background: var(--bg-carbon); border: 1px solid var(--line); color: var(--text-main);
+    width: 44px; height: 44px; border-radius: 10px; cursor: pointer; transition: all 0.3s ease;
+    display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-custom);
+  }
+  .theme-toggle-btn:hover { border-color: var(--accent-primary); transform: rotate(15deg) scale(1.08); }
+  .theme-toggle-btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  .menu-toggle {
+    display: none; background: var(--bg-carbon); border: 1px solid var(--line); border-radius: 10px;
+    padding: 8px; cursor: pointer; color: var(--text-main); align-items: center; justify-content: center; box-shadow: var(--shadow-custom);
+  }
+  .menu-toggle svg { width: 22px; height: 22px; fill: currentColor; }
+
+  main { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; }
+  
+  .view { display: none; padding-top: 64px; padding-bottom: 80px; width: 100%; }
+  .view.active { display: block; animation: viewSlideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+  
+  @keyframes viewSlideIn { 
+    from { opacity: 0; transform: translateY(12px); } 
+    to { opacity: 1; transform: translateY(0); } 
+  }
+
+  .section-header { margin-bottom: 40px; max-width: 680px; }
+
+  .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 50px; align-items: center; }
+  
+  .hero-title {
+    font-family: 'Space Grotesk', sans-serif; font-size: 48px; line-height: 1.2; 
+    letter-spacing: -0.02em; margin-bottom: 24px; display: block; font-weight: 800;
+  }
+  :root[data-theme="light"] .hero-title { color: #0F2C59; }
+
+  .hero-desc { font-size: 16px; color: var(--text-muted); line-height: 1.7; margin-bottom: 36px; max-width: 520px; font-weight: 500; }
+
+  .stats-anim-container {
+    position: relative;
+    height: 400px;
+    background: var(--card-bg);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: var(--shadow-custom);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    animation: floatBox 6s ease-in-out infinite alternate;
+  }
+
+  @keyframes floatBox {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-6px); }
+  }
+
+  .stats-header-bar { display: flex; justify-content: space-between; align-items: center; }
+
+  .stats-badge {
+    font-family: 'Space Grotesk', sans-serif; font-size: 11.5px; font-weight: 700;
+    padding: 5px 12px; border-radius: 6px; background: rgba(0, 255, 102, 0.08);
+    color: var(--accent-primary); border: 1px solid var(--line);
+  }
+
+  .stats-chart-area {
+    flex: 1; display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 16px; padding: 20px 10px 10px 10px; border-bottom: 1px solid var(--line);
+  }
+
+  .stat-column { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; }
+
+  .stat-bar-track {
+    width: 100%; max-width: 44px; height: 100%; background: var(--badge-bg);
+    border-radius: 8px; overflow: hidden; display: flex; align-items: flex-end; border: 1px solid var(--line);
+  }
+
+  .stat-bar-fill {
+    width: 100%; background: var(--accent-primary); border-radius: 6px 6px 0 0;
+    animation: barGrow 2.5s cubic-bezier(0.16, 1, 0.3, 1) infinite alternate;
+    transition: filter 0.3s ease;
+  }
+  .stat-bar-fill:hover { filter: brightness(1.4); }
+
+  @keyframes barGrow {
+    0% { height: 25%; }
+    100% { height: 92%; box-shadow: 0 0 20px var(--accent-primary); }
+  }
+
+  .stat-column:nth-child(2) .stat-bar-fill { animation-delay: 0.3s; height: 70%; }
+  .stat-column:nth-child(3) .stat-bar-fill { animation-delay: 0.6s; height: 85%; }
+  .stat-column:nth-child(4) .stat-bar-fill { animation-delay: 0.9s; height: 60%; }
+
+  .stat-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-muted); margin-top: 10px; text-align: center; }
+
+  .stat-number-display {
+    display: flex; justify-content: space-between; align-items: center;
+    background: var(--badge-bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px 18px;
+    transition: border-color 0.3s ease;
+  }
+  .stat-number-display:hover { border-color: var(--accent-primary); }
+
+  .brand-ticker-section {
+    margin-top: 70px; padding: 32px 0;
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    background: var(--card-bg);
+  }
+  .ticker-title {
+    text-align: center; font-family: 'Space Grotesk', sans-serif; font-size: 12px;
+    font-weight: 700; letter-spacing: 0.15em; color: var(--text-muted);
+    margin-bottom: 24px; text-transform: uppercase;
+  }
+  .ticker-wrap {
+    overflow: hidden; width: 100%; position: relative;
+    mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+  }
+  .ticker-move {
+    display: flex; gap: 40px; width: max-content; align-items: center;
+    animation: ticker 35s linear infinite;
+  }
+  .ticker-move:hover { animation-play-state: paused; }
+
+  .ticker-item-wrap { display: flex; align-items: center; gap: 40px; }
+  
+  .brand-badge {
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    background: transparent; border: none;
+    padding: 8px 24px; white-space: nowrap; transition: all 0.3s ease; min-height: 62px;
+  }
+  .brand-badge:hover { transform: translateY(-3px); }
+  .brand-badge img { height: 44px; width: auto; max-width: 190px; object-fit: contain; display: block; transition: transform 0.3s ease; }
+  .brand-badge:hover img { transform: scale(1.05); }
+  /* Papalote más grande para que se note */
+  .brand-badge img[alt="Papalote Museo del Niño"] { height: 66px; }
+
+  .brand-badge span {
+    font-family: 'Space Grotesk', sans-serif; font-size: 13.5px;
+    letter-spacing: 0.03em; color: var(--text-main); font-weight: 700;
+  }
+
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .card-pro {
+    background: var(--card-bg); border: 1px solid var(--line); border-radius: 20px;
+    padding: 32px; box-shadow: var(--shadow-custom); transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1); position: relative; overflow: hidden;
+  }
+  .card-pro:hover { border-color: var(--accent-primary); transform: translateY(-4px); box-shadow: 0 12px 35px rgba(0, 255, 102, 0.12); }
+  
+  .card-title {
+    font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; 
+    letter-spacing: -0.01em; margin-bottom: 6px; color: var(--text-main);
+  }
+  :root[data-theme="light"] .card-title { color: #0F2C59; }
+
+  .team-email {
+    font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--accent-primary);
+    margin-bottom: 12px; display: block; word-break: break-all; font-weight: 600;
+  }
+
+  .card-desc { font-size: 14px; color: var(--text-muted); line-height: 1.65; font-weight: 500; }
+  .service-tag-mono { font-family: 'JetBrains Mono', monospace; color: var(--accent-primary); font-size: 12px; margin-bottom: 12px; font-weight: 700; }
+
+  .tag {
+    display: inline-block; font-size: 11.5px; font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+    padding: 5px 12px; border-radius: 8px; margin-bottom: 14px;
+    background: var(--menu-bg); color: var(--text-main); border: 1px solid var(--line);
+    transition: all 0.25s ease;
+  }
+  .tag:hover { border-color: var(--accent-primary); }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 24px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 24px; }
+  .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 24px; }
+
+  .project-item {
+    background: var(--card-bg); border: 1px solid var(--line); border-radius: 20px; 
+    padding: 32px; margin-bottom: 24px; box-shadow: var(--shadow-custom); 
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .project-item:hover { border-color: var(--accent-primary); transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0,255,102,0.1); }
+  
+  .project-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; gap: 16px; }
+  .project-title { font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; color: var(--text-main); }
+  :root[data-theme="light"] .project-title { color: #0F2C59; }
+  .project-client { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--accent-primary); margin-bottom: 16px; display: block; font-weight: 600; }
+  .project-body { font-size: 14px; color: var(--text-muted); line-height: 1.65; font-weight: 500; }
+  .project-achievement { background: var(--menu-bg); border-left: 3px solid var(--accent-primary); padding: 14px 18px; border-radius: 0 12px 12px 0; font-size: 13.5px; color: var(--text-main); margin-top: 18px; font-weight: 600; }
+  .project-problem { font-size: 13.5px; color: var(--text-muted); line-height: 1.6; margin-top: 12px; font-weight: 500; }
+  .project-problem strong, .project-solution strong { color: var(--text-main); font-weight: 700; }
+  .project-solution { font-size: 13.5px; color: var(--text-muted); line-height: 1.6; margin-top: 10px; font-weight: 500; }
+  .project-subgroup { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--accent-primary); font-weight: 600; display:block; margin: 8px 0 16px; letter-spacing: 0.05em; }
+  
+  .tech-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tech-pill { 
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 5px 12px; border-radius: 100px; 
+    background: var(--badge-bg); border: 1px solid var(--line); color: var(--text-muted); font-weight: 600; 
+    transition: all 0.2s ease;
+  }
+  .tech-pill:hover { border-color: var(--accent-primary); color: var(--accent-primary); transform: translateY(-1px); }
+
+  .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  .social-grid-mini { display: flex; flex-direction: column; gap: 16px; margin-top: 16px; }
+  
+  .social-card-mini { 
+    background: var(--card-bg); border: 1px solid var(--line); border-radius: 16px; padding: 20px; 
+    display: flex; align-items: center; justify-content: space-between; box-shadow: var(--shadow-custom); 
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); 
+  }
+  .social-card-mini:hover { transform: translateY(-3px); border-color: var(--accent-primary); box-shadow: 0 8px 25px rgba(0,255,102,0.12); }
+  
+  .social-info-group { display: flex; align-items: center; gap: 14px; }
+  .social-icon-box {
+    width: 40px; height: 40px; background: var(--badge-bg); border: 1px solid var(--line);
+    border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    transition: transform 0.3s ease;
+  }
+  .social-card-mini:hover .social-icon-box { transform: scale(1.1) rotate(6deg); border-color: var(--accent-primary); }
+  .social-icon-box svg { width: 18px; height: 18px; fill: var(--text-main); }
+  :root[data-theme="light"] .social-icon-box svg { fill: #0F2C59; }
+
+  input[type="text"], input[type="email"], textarea {
+    border-radius: 12px; width: 100%; background: var(--badge-bg) !important;
+    border: 1px solid var(--line) !important; color: var(--text-main) !important; padding: 14px !important; font-family: var(--font-main);
+    transition: all 0.3s ease;
+  }
+  input:focus, textarea:focus { outline: none; border-color: var(--accent-primary) !important; background: var(--card-bg) !important; box-shadow: 0 0 15px rgba(0,255,102,0.15); }
+
+  footer { border-top: 1px solid var(--line); padding: 40px 0; margin-top: auto; background: var(--card-bg); }
+  .footer-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+
+  @media(max-width: 992px){
+    .wrap { padding: 0 20px; }
+    .hero-grid, .grid-2, .grid-3, .grid-5, .contact-layout { grid-template-columns: 1fr; }
+    .hero-title { font-size: 36px; line-height: 1.2; }
+    
+    .menu-toggle { display: flex; }
+    .cta-desktop-group { display: none; }
+    
+    .nav-right-actions-mobile { display: flex; align-items: center; gap: 8px; }
+    
+    .cta-btn-mobile {
+      display: inline-block; padding: 7px 14px; font-size: 13px;
+      background: var(--accent-primary); color: #000; border: none; border-radius: 8px; font-weight: 700; cursor: pointer;
+    }
+    :root[data-theme="light"] .cta-btn-mobile { color: #FFFFFF; }
+    
+    .nav-menu {
+      display: none; position: absolute; top: 180px; left: 0; width: 100%;
+      background: var(--card-bg); backdrop-filter: blur(20px); flex-direction: column;
+      padding: 24px; border-bottom: 1px solid var(--line); border-radius: 0 0 20px 20px;
+      gap: 10px; box-shadow: 0 20px 30px rgba(0,0,0,0.15); z-index: 1100;
+    }
+    .nav-menu.open { display: flex; }
+    .nav-btn { width: 100%; text-align: left; padding: 12px 18px; border-radius: 12px; font-size: 15px; }
+    .nav-btn.active { background: var(--menu-bg); }
+  }
+
+  @media(min-width: 993px) {
+    .nav-right-actions-mobile { display: none; }
+    .cta-desktop-group { display: flex; align-items: center; gap: 10px; }
+  }
+  /* Ajustes de rendimiento, accesibilidad y navegación */
+  html { scroll-behavior: smooth; }
+  button, input, textarea { font: inherit; }
+  button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
+    outline: 3px solid var(--accent-primary); outline-offset: 3px;
+  }
+  .skip-link {
+    position: fixed; left: 16px; top: -60px; z-index: 2000; padding: 10px 16px;
+    border-radius: 8px; background: var(--accent-primary); color: #001a0a; font-weight: 800;
+  }
+  .skip-link:focus { top: 16px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  .form-status { min-height: 1.4em; color: var(--text-muted); font-size: 13px; }
+  .faq-list { display: grid; gap: 12px; }
+  .faq-list details { background: var(--card-bg); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; box-shadow: var(--shadow-custom); }
+  .faq-list summary { cursor: pointer; color: var(--text-main); font-family: 'Space Grotesk', sans-serif; font-weight: 700; list-style: none; }
+  .faq-list summary::-webkit-details-marker { display: none; }
+  .faq-list summary::after { content: '+'; float: right; color: var(--accent-primary); font-size: 22px; line-height: 16px; }
+  .faq-list details[open] summary::after { content: '−'; }
+  .faq-list p { margin: 13px 0 0; color: var(--text-muted); font-size: 14px; line-height: 1.65; }
+  .whatsapp-float {
+    position: fixed; right: 24px; bottom: 24px; z-index: 1200; display: inline-flex; align-items: center; gap: 10px;
+    padding: 13px 17px; border-radius: 999px; background: #25D366; color: #062b14; text-decoration: none;
+    font-size: 14px; font-weight: 800; box-shadow: 0 12px 28px rgba(0,0,0,.28); transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .whatsapp-float:hover { transform: translateY(-3px); box-shadow: 0 16px 32px rgba(37,211,102,.25); }
+  .whatsapp-float svg { width: 21px; height: 21px; fill: currentColor; }
+  @media(max-width: 520px) { .whatsapp-float { right: 16px; bottom: 16px; padding: 13px; } .whatsapp-float span { display: none; } }
+  header { height: 112px; }
+  .brand-logo-wrap img { height: 32px; }
+  footer .brand-logo-wrap img { height: 30px; }
+  .view { padding-top: 48px; padding-bottom: 64px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+  }
+  @media(max-width: 992px) {
+    header { height: 88px; }
+    .brand-logo-wrap img { height: 28px; }
+    .nav-menu { top: 88px; }
+  }
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+
+<header>
+  <div class="header-wrap">
+    <nav>
+      <!-- LOGO GRANDE Y DESTACADO AL MÁXIMO -->
+      <div class="brand-logo-wrap" onclick="switchView('v-inicio')">
+        <img class="logo-light" src="assets/logo-light.png" alt="MEXDATA" decoding="async">
+        <img class="logo-dark" src="assets/logo-dark.png" alt="MEXDATA" decoding="async">
+      </div>
+
+      <div class="nav-right-actions-mobile">
+        <button class="theme-toggle-btn" onclick="toggleTheme()" aria-label="Cambiar tema" id="themeIconMobile">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2" x2="12" y2="4"></line><line x1="12" y1="20" x2="12" y2="22"></line><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line><line x1="2" y1="12" x2="4" y2="12"></line><line x1="20" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"></line><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line></svg>
+        </button>
+        <button class="cta-btn-mobile" onclick="switchView('v-contacto')">Cotizar</button>
+        <button class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Abrir menú">
+          <svg viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+        </button>
+      </div>
+
+      <div class="nav-menu" id="navMenu">
+        <button class="nav-btn active" id="btn-v-inicio" onclick="switchView('v-inicio')">Inicio</button>
+        <button class="nav-btn" id="btn-v-quienes" onclick="switchView('v-quienes')">Quiénes somos</button>
+        <button class="nav-btn" id="btn-v-soluciones" onclick="switchView('v-soluciones')">Servicios</button>
+        <button class="nav-btn" id="btn-v-casos" onclick="switchView('v-casos')">Proyectos</button>
+      </div>
+      
+      <div class="cta-desktop-group">
+        <button class="theme-toggle-btn" onclick="toggleTheme()" aria-label="Cambiar tema" id="themeIconDesktop">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2" x2="12" y2="4"></line><line x1="12" y1="20" x2="12" y2="22"></line><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line><line x1="2" y1="12" x2="4" y2="12"></line><line x1="20" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"></line><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line></svg>
+        </button>
+        <button class="cta-btn" onclick="switchView('v-contacto')">Cotizar Proyecto</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main-content" class="wrap" tabindex="-1">
+
+  <!-- VISTA 1: INICIO -->
+  <section id="v-inicio" class="view active">
+    <div class="hero-grid">
+      <div>
+        <span class="tag">Business Intelligence & Automatización</span>
+        <h1 class="hero-title">No son solo datos.<br>Son <span style="color:var(--accent-primary);">decisiones</span>.</h1>
+        <p class="hero-desc">Diseñamos tableros, automatizaciones y soluciones tecnológicas a la medida para convertir información dispersa en decisiones claras.</p>
+        <button class="cta-btn" style="padding:13px 28px; font-size:14px; display:inline-block;" onclick="switchView('v-casos')">Ver Casos Destacados →</button>
+      </div>
+      
+      <!-- ANIMACIÓN FLUIDA DE ESTADÍSTICAS Y DATOS EN VIVO -->
+      <div class="stats-anim-container">
+        <div class="stats-header-bar">
+          <div>
+            <span style="font-family:'Space Grotesk'; font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase; display:block;">Nuestro enfoque</span>
+            <span style="font-family:'Space Grotesk'; font-size:18px; font-weight:800; color:var(--text-main);">Proyecto bien acompañado</span>
+          </div>
+          <span class="stats-badge">A tu medida</span>
+        </div>
+
+        <div class="stats-chart-area">
+          <div class="stat-column">
+            <div class="stat-bar-track">
+              <div class="stat-bar-fill"></div>
+            </div>
+            <span class="stat-label">Diagnóstico</span>
+          </div>
+          <div class="stat-column">
+            <div class="stat-bar-track">
+              <div class="stat-bar-fill" style="animation-delay: 0.4s;"></div>
+            </div>
+            <span class="stat-label">Diseño</span>
+          </div>
+          <div class="stat-column">
+            <div class="stat-bar-track">
+              <div class="stat-bar-fill" style="animation-delay: 0.8s;"></div>
+            </div>
+            <span class="stat-label">Desarrollo</span>
+          </div>
+          <div class="stat-column">
+            <div class="stat-bar-track">
+              <div class="stat-bar-fill" style="animation-delay: 1.2s;"></div>
+            </div>
+            <span class="stat-label">Entrega</span>
+          </div>
+        </div>
+
+        <div class="stat-number-display">
+          <div>
+            <span style="font-size:12px; font-weight:700; color:var(--text-muted); display:block;">Compromiso de trabajo</span>
+            <span style="font-family:'Space Grotesk'; font-size:18px; font-weight:800; color:var(--text-main);" id="counterValue">Soluciones claras y útiles</span>
+          </div>
+          <span style="font-family:'JetBrains Mono'; font-size:12px; color:var(--accent-primary); font-weight:700;">Sin promesas infladas</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARRUSEL DE CLIENTES -->
+    <div class="brand-ticker-section">
+      <p class="ticker-title">Experiencia de proyecto con instituciones y organizaciones</p>
+      <div class="ticker-wrap">
+        <div class="ticker-move">
+          <div class="ticker-item-wrap">
+            <div class="brand-badge"><img src="assets/logos/cemex.png" alt="CEMEX"></div>
+            <div class="brand-badge"><img src="assets/logos/papalote.png" alt="Papalote Museo del Niño"></div>
+            <div class="brand-badge"><img src="assets/logos/guadalupe.png" alt="Gobierno de Guadalupe"></div>
+            <div class="brand-badge"><img src="assets/logos/buenos_aires.png" alt="Caja Buenos Aires"></div>
+          </div>
+          <div class="ticker-item-wrap">
+            <div class="brand-badge"><img src="assets/logos/cemex.png" alt="CEMEX"></div>
+            <div class="brand-badge"><img src="assets/logos/papalote.png" alt="Papalote Museo del Niño"></div>
+            <div class="brand-badge"><img src="assets/logos/guadalupe.png" alt="Gobierno de Guadalupe"></div>
+            <div class="brand-badge"><img src="assets/logos/buenos_aires.png" alt="Caja Buenos Aires"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISTA 2: QUIÉNES SOMOS -->
+  <section id="v-quienes" class="view">
+    <div class="section-header">
+      <span class="tag">Nuestra Identidad</span>
+      <h2 style="font-family:'Space Grotesk'; font-size:36px; font-weight:800;">Quiénes somos</h2>
+      <p class="card-desc" style="margin-top:10px;">Un equipo multifuncional enfocado en transformar la complejidad operativa en sistemas analíticos claros, precisos y orientados a resultados.</p>
+    </div>
+
+    <div style="margin-bottom: 48px;">
+      <h3 style="font-family:'Space Grotesk'; font-size: 18px; font-weight: 700; color: var(--text-main); margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+        <span style="display:inline-block; width:6px; height:16px; background:var(--accent-primary);"></span> Liderazgo Ejecutivo
+      </h3>
+      <div class="grid-3">
+        <div class="card-pro">
+          <span class="tag">Cofundador & CEO</span>
+          <h4 class="card-title">Ing. Gadiel Peña Hernández</h4>
+          <span class="team-email">gadiel.pena@mexdata.com.mx</span>
+          <p class="card-desc">Ingeniero Administrador de Sistemas por la UANL, con trayectoria en análisis de datos e inteligencia de negocios en iniciativa privada y sector público.</p>
+        </div>
+
+        <div class="card-pro">
+          <span class="tag">COO & Director de Operaciones</span>
+          <h4 class="card-title">Ing. Armando De León Carmona</h4>
+          <span class="team-email">armando.deleon@mexdata.com.mx</span>
+          <p class="card-desc">Especializado en seguridad informática, optimización de datos y gestión operativa de infraestructura técnica.</p>
+        </div>
+
+        <div class="card-pro">
+          <span class="tag">CIO & Director de Tecnología</span>
+          <h4 class="card-title">Ing. Carlos Candelario Flores</h4>
+          <span class="team-email">carlos.candelario@mexdata.com.mx</span>
+          <p class="card-desc">Ingeniero en Sistemas Computacionales, especializado en desarrollo de software con capacidades integradas en diseño y producción audiovisual.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="border-top: 1px solid var(--line); padding-top: 36px;">
+      <h3 style="font-family:'Space Grotesk'; font-size: 18px; font-weight: 700; color: var(--text-main); margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+        <span style="display:inline-block; width:6px; height:16px; background:var(--text-muted);"></span> Filosofía Institucional
+      </h3>
+      <div class="grid-3">
+        <div class="card-pro">
+          <span class="tag">Propósito</span>
+          <h4 class="card-title">Misión</h4>
+          <p class="card-desc">Transformar la información dispersa de empresas e instituciones en sistemas analíticos claros y automatizados.</p>
+        </div>
+        <div class="card-pro">
+          <span class="tag">Aspiración</span>
+          <h4 class="card-title">Visión</h4>
+          <p class="card-desc">Ser la firma de consultoría en inteligencia de negocios y automatización de mayor confianza en la región.</p>
+        </div>
+        <div class="card-pro">
+          <span class="tag">Principios</span>
+          <h4 class="card-title">Ética y Moralidad</h4>
+          <p class="card-desc">Garantizamos la máxima confidencialidad, integridad de la información y transparencia técnica.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISTA 3: SERVICIOS Y METODOLOGÍA -->
+  <section id="v-soluciones" class="view">
+    <div class="section-header">
+      <span class="tag">Infraestructura & Valor</span>
+      <h2 style="font-family:'Space Grotesk'; font-size:36px; font-weight:800;">Servicios Especializados</h2>
+    </div>
+
+    <div class="grid-3" style="margin-bottom:48px;">
+      <div class="card-pro">
+        <div class="service-tag-mono">01. ANALÍTICA</div>
+        <h3 class="card-title">Dashboards Ejecutivos</h3>
+        <p class="card-desc">Power BI conectado a SQL Server, SAP o SharePoint con reglas DAX avanzadas para dirección general.</p>
+      </div>
+      <div class="card-pro">
+        <div class="service-tag-mono">02. DESARROLLO MÓVIL</div>
+        <h3 class="card-title">Apps de Captura</h3>
+        <p class="card-desc">Desarrollo en Power Apps para captura de datos en campo con sincronización automática en minutos.</p>
+      </div>
+      <div class="card-pro">
+        <div class="service-tag-mono">03. OPERACIÓN</div>
+        <h3 class="card-title">Automatización de Flujos</h3>
+        <p class="card-desc">Eliminación de tareas repetitivas mediante Power Automate y scripts de extracción automatizada desde sistemas ERP.</p>
+      </div>
+      <div class="card-pro">
+        <div class="service-tag-mono">04. EXPLORACIÓN</div>
+        <h3 class="card-title">Minería de Datos & IA</h3>
+        <p class="card-desc">Análisis exploratorio, limpieza y modelado predictivo para descubrir patrones de valor y oportunidades ocultas en tus datos.</p>
+      </div>
+      <div class="card-pro">
+        <div class="service-tag-mono">05. SOFTWARE</div>
+        <h3 class="card-title">Desarrollo a Medida</h3>
+        <p class="card-desc">Integración de bases de datos, portales web corporativos e infraestructura técnica ajustada a los requerimientos de tu empresa.</p>
+      </div>
+    </div>
+
+    <div style="border-top: 1px solid var(--line); padding-top: 36px;">
+      <div class="section-header">
+        <span class="tag">Metodología de Trabajo</span>
+        <h2 style="font-family:'Space Grotesk'; font-size:28px; font-weight:800;">Nuestra Metodología de 5 Pasos</h2>
+      </div>
+      <div class="grid-5">
+        <div class="card-pro">
+          <div class="service-tag-mono">PASO 01</div>
+          <h3 class="card-title" style="font-size:16px;">Diagnóstico</h3>
+          <p class="card-desc" style="font-size:12.5px; margin-top:6px;">Analizamos las fuentes de datos actuales y requerimientos clave del negocio.</p>
+        </div>
+        <div class="card-pro">
+          <div class="service-tag-mono">PASO 02</div>
+          <h3 class="card-title" style="font-size:16px;">Arquitectura</h3>
+          <p class="card-desc" style="font-size:12.5px; margin-top:6px;">Diseñamos la estructura relacional, reglas DAX y flujos óptimos de información.</p>
+        </div>
+        <div class="card-pro">
+          <div class="service-tag-mono">PASO 03</div>
+          <h3 class="card-title" style="font-size:16px;">Desarrollo</h3>
+          <p class="card-desc" style="font-size:12.5px; margin-top:6px;">Construimos los tableros y aplicaciones garantizando precisión matemática.</p>
+        </div>
+        <div class="card-pro">
+          <div class="service-tag-mono">PASO 04</div>
+          <h3 class="card-title" style="font-size:16px;">Despliegue</h3>
+          <p class="card-desc" style="font-size:12.5px; margin-top:6px;">Publicación del sistema y entrenamiento práctico para el uso ejecutivo.</p>
+        </div>
+        <div class="card-pro">
+          <div class="service-tag-mono">PASO 05</div>
+          <h3 class="card-title" style="font-size:16px;">Soporte</h3>
+          <p class="card-desc" style="font-size:12.5px; margin-top:6px;">Mantenimiento continuo y expansión de nuevas fuentes de datos.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="border-top: 1px solid var(--line); padding-top: 48px; margin-top: 48px;">
+      <div class="section-header">
+        <span class="tag">Una colaboración clara</span>
+        <h2 style="font-family:'Space Grotesk'; font-size:28px; font-weight:800;">Así trabajamos contigo</h2>
+        <p class="card-desc" style="margin-top:10px;">Cada proyecto comienza con una conversación directa y avanza con entregables visibles, para que sepas qué se está construyendo y por qué.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card-pro"><div class="service-tag-mono">01. CONVERSAMOS</div><h3 class="card-title">Entendemos el reto</h3><p class="card-desc">Revisamos objetivos, procesos actuales y las fuentes de información disponibles antes de proponer una solución.</p></div>
+        <div class="card-pro"><div class="service-tag-mono">02. PROPONEMOS</div><h3 class="card-title">Definimos una ruta</h3><p class="card-desc">Presentamos alcance, prioridades y entregables para alinear expectativas desde el inicio.</p></div>
+        <div class="card-pro"><div class="service-tag-mono">03. CONSTRUIMOS</div><h3 class="card-title">Validamos en el camino</h3><p class="card-desc">Compartimos avances y ajustamos con tu equipo para asegurar que la solución sea útil en la operación real.</p></div>
+        <div class="card-pro"><div class="service-tag-mono">04. ACOMPAÑAMOS</div><h3 class="card-title">Entregamos y capacitamos</h3><p class="card-desc">Documentamos la solución, capacitamos a los usuarios y definimos el siguiente paso de mejora cuando sea necesario.</p></div>
+      </div>
+    </div>
+
+    <div style="border-top: 1px solid var(--line); padding-top: 48px; margin-top: 48px;">
+      <div class="section-header">
+        <span class="tag">Compromisos MEXDATA</span>
+        <h2 style="font-family:'Space Grotesk'; font-size:28px; font-weight:800;">Lo que puedes esperar de nosotros</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card-pro"><div class="service-tag-mono">CONFIDENCIALIDAD</div><h3 class="card-title">Tu información, protegida</h3><p class="card-desc">Tratamos los datos de cada proyecto con discreción y con acceso limitado al equipo responsable.</p></div>
+        <div class="card-pro"><div class="service-tag-mono">CLARIDAD</div><h3 class="card-title">Comunicación sin rodeos</h3><p class="card-desc">Explicamos el alcance, las decisiones técnicas y los avances en un lenguaje útil para el negocio.</p></div>
+        <div class="card-pro"><div class="service-tag-mono">ADOPCIÓN</div><h3 class="card-title">Soluciones que se usan</h3><p class="card-desc">Priorizamos herramientas prácticas, documentación y capacitación para que el valor continúe después de la entrega.</p></div>
+      </div>
+    </div>
+
+    <div style="border-top: 1px solid var(--line); padding-top: 48px; margin-top: 48px;">
+      <div class="section-header">
+        <span class="tag">Tecnología con propósito</span>
+        <h2 style="font-family:'Space Grotesk'; font-size:28px; font-weight:800;">Herramientas que integramos</h2>
+        <p class="card-desc" style="margin-top:10px;">Seleccionamos la herramienta adecuada para cada proceso; la tecnología debe simplificar el trabajo, no añadir complejidad.</p>
+      </div>
+      <div class="card-pro">
+        <div class="tech-pills" style="gap:12px;">
+          <span class="tech-pill">Power BI</span><span class="tech-pill">Python</span><span class="tech-pill">SQL Server</span><span class="tech-pill">Power Apps</span><span class="tech-pill">Power Automate</span><span class="tech-pill">SharePoint</span><span class="tech-pill">Excel</span><span class="tech-pill">APIs</span><span class="tech-pill">Azure</span><span class="tech-pill">ETL</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="border-top: 1px solid var(--line); padding-top: 48px; margin-top: 48px;">
+      <div class="section-header">
+        <span class="tag">Preguntas frecuentes</span>
+        <h2 style="font-family:'Space Grotesk'; font-size:28px; font-weight:800;">Resolvemos tus dudas iniciales</h2>
+      </div>
+      <div class="faq-list">
+        <details><summary>¿Cómo inicia un proyecto con MEXDATA?</summary><p>Comenzamos con una conversación para entender el reto, los datos disponibles y el resultado esperado. Después proponemos un alcance y una ruta de trabajo.</p></details>
+        <details><summary>¿Cuánto tiempo toma implementar una solución?</summary><p>Depende del alcance, la calidad de las fuentes de datos y las integraciones necesarias. Definimos tiempos y entregables al inicio de cada proyecto.</p></details>
+        <details><summary>¿Trabajan con las herramientas que ya usamos?</summary><p>Sí. Podemos integrar soluciones con herramientas como Excel, Power BI, SharePoint, SQL Server y servicios compatibles mediante APIs.</p></details>
+        <details><summary>¿Ofrecen capacitación y soporte?</summary><p>Sí. La entrega puede incluir documentación, capacitación para usuarios y acompañamiento posterior según las necesidades del proyecto.</p></details>
+        <details><summary>¿Cómo protegen la información del proyecto?</summary><p>Aplicamos prácticas de confidencialidad y limitamos el acceso a la información al equipo responsable de atender la solución.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISTA 4: PORTAFOLIO DE PROYECTOS -->
+  <section id="v-casos" class="view">
+    <div class="section-header">
+      <span class="tag">Casos Realizados</span>
+      <h2 style="font-family:'Space Grotesk'; font-size:36px; font-weight:800;">Proyectos Destacados</h2>
+    </div>
+
+    <div style="margin-bottom: 24px;">
+      <span class="service-tag-mono" style="display:block; margin-bottom:16px;">01 — SECTOR PÚBLICO & MUNICIPAL</span>
+    </div>
+
+    <div class="project-item">
+      <div class="project-header">
+        <div>
+          <h3 class="project-title">Reportes SIAC — Estadística de atención ciudadana</h3>
+          <span class="project-client">Gobierno Municipal de Guadalupe</span>
+        </div>
+        <div class="tech-pills"><span class="tech-pill">Power BI</span><span class="tech-pill">SQL Server</span><span class="tech-pill">Mapas / DAX</span></div>
+      </div>
+      <p class="project-problem"><strong>⚠️ El problema:</strong> Los reportes vivían en el sistema SIAC y solo se extraía la base cruda a Excel. No existía ninguna vista analítica: para saber cuántos reportes de bacheo se resolvieron en el trimestre había que armar el cálculo a mano cada vez.</p>
+      <p class="project-solution"><strong>💡 Lo que construimos:</strong> Un tablero conectado a SQL Server con indicadores de recepción y resolución, tendencia mensual, desglose por categoría y dependencia responsable, canales de captación y mapa de calor georreferenciado por colonia.</p>
+      <div class="project-achievement"><strong>El resultado:</strong> Más de 200 mil reportes analizables al instante. Lo usa el Secretario de Innovación y Gobierno Digital, otras áreas del municipio y el área de transparencia para sus reportes de rendición de cuentas.</div>
+    </div>
+
+    <div class="project-item">
+      <div class="project-header">
+        <div>
+          <h3 class="project-title">Alcalde Cómo Vamos — Monitoreo de indicadores municipales</h3>
+          <span class="project-client">Gobierno Municipal de Guadalupe</span>
+        </div>
+        <div class="tech-pills"><span class="tech-pill">Power BI</span><span class="tech-pill">DAX</span><span class="tech-pill">Marcadores</span></div>
+      </div>
+      <p class="project-problem"><strong>⚠️ El problema:</strong> Los indicadores se reportaban por separado en cada dependencia y nadie tenía la vista completa antes de la evaluación externa. El resultado se conocía cuando ya no había margen para corregir.</p>
+      <p class="project-solution"><strong>💡 Lo que construimos:</strong> Un tablero navegable por evaluación y por dependencia, con semáforo por indicador según cumplimiento de meta y el cálculo del puntaje obtenido contra el máximo posible.</p>
+      <div class="project-achievement"><strong>El resultado:</strong> El municipio anticipa su calificación en lugar de recibirla. Se identifica qué indicadores están en rojo y con qué dependencia trabajar, con tiempo para actuar. Se presenta directamente al Alcalde.</div>
+    </div>
+
+    <div class="project-item">
+      <div class="project-header">
+        <div>
+          <h3 class="project-title">Digitalización de Tránsito Municipal SARE</h3>
+          <span class="project-client">Gobierno Municipal de Guadalupe</span>
+        </div>
+      </div>
+      <p class="project-body">Análisis de lotes cartográficos y documentación municipal para el diseño de la interfaz web de apertura rápida de empresas (SARE), con base cartográfica INEGI y mapeo de procesos para simplificar trámites y licencias comerciales.</p>
+    </div>
+
+    <div style="margin: 48px 0 24px 0; border-top: 1px solid var(--line); padding-top: 36px;">
+      <span class="service-tag-mono" style="display:block; margin-bottom:16px;">02 — CEMEX</span>
+    </div>
+
+    <div class="project-item">
+      <div class="project-header">
+        <div>
+          <h3 class="project-title">Contratos — Captura móvil, flujo automático y tablero</h3>
+          <span class="project-client">CEMEX</span>
+        </div>
+        <div class="tech-pills"><span class="tech-pill">Power BI</span><span class="tech-pill">Power Apps</span><span class="tech-pill">Power Automate</span><span class="tech-pill">SharePoint</span></div>
+      </div>
+      <p class="project-problem"><strong>⚠️ El problema:</strong> El avance de cada contrato vivía en hojas de cálculo actualizadas a mano y compartidas por correo. Nadie sabía cuál era la versión buena, y armar el reporte de avance era trabajo manual que se repetía cada periodo.</p>
+      <p class="project-solution"><strong>💡 Lo que construimos:</strong> Una app móvil con alta, edición, baja y consulta sobre SharePoint. Un flujo que detecta cada cambio, refresca el modelo de Power BI y notifica al equipo. Y un tablero con indicadores y diagrama de Gantt.</p>
+      <div class="project-achievement"><strong>El resultado:</strong> Una sola fuente de verdad. El cambio capturado en campo llega al tablero en menos de cinco minutos. El reporte de avance dejó de armarse: ya existe.</div>
+    </div>
+
+    <div class="project-item">
+      <div class="project-header">
+        <div>
+          <h3 class="project-title">Estimaciones — Avance nacional en una sola vista</h3>
+          <span class="project-client">CEMEX</span>
+        </div>
+        <div class="tech-pills"><span class="tech-pill">Power BI</span><span class="tech-pill">Power Apps</span><span class="tech-pill">SharePoint</span><span class="tech-pill">Power BI Service</span></div>
+      </div>
+      <p class="project-problem"><strong>⚠️ El problema:</strong> Cada uno de los 18 a 20 proyectos tenía su propio archivo de Excel con su avance. Para saber cómo iba la cartera completa había que abrirlos uno por uno. El VP quería una sola herramienta.</p>
+      <p class="project-solution"><strong>💡 Lo que construimos:</strong> Una app de registro sobre SharePoint donde se captura el ciclo de cada estimación, y un tablero con actualización automática desde Power BI Service.</p>
+      <div class="project-achievement"><strong>El resultado:</strong> Veinte archivos se volvieron una vista. Estatus de proyecto, avance ejecutado contra contratado y contra facturado, con semáforo por proyecto y consulta en tiempo real.</div>
+    </div>
+
+    <div class="project-item">
+      <div class="project-header">
+        <div>
+          <h3 class="project-title">Costos en Línea</h3>
+          <span class="project-client">CEMEX</span>
+        </div>
+        <div class="tech-pills"><span class="tech-pill">Power BI</span><span class="tech-pill">SAP Integration</span><span class="tech-pill">Modelado DAX</span></div>
+      </div>
+      <p class="project-problem"><strong>⚠️ El problema:</strong> Dependencia de tablas pivote locales en Excel para consultar el costo de las áreas operativas (Construcción, Construcción Modular y Pavimentos) con datos originados en SAP.</p>
+      <p class="project-solution"><strong>💡 Lo que construimos:</strong> Cuatro vistas integradas del costo operacional publicadas en la nube de Power BI a partir de información directa de SAP.</p>
+      <div class="project-achievement"><strong>El resultado:</strong> Dejó de ser un archivo local para convertirse en una referencia compartida y estandarizada entre todas las áreas.</div>
+    </div>
+
+    <div class="project-item">
+      <div class="project-header">
+        <div>
+          <h3 class="project-title">FOP vs EBIT & Pagos Centralizados</h3>
+          <span class="project-client">CEMEX</span>
+        </div>
+        <div class="tech-pills"><span class="tech-pill">Power BI</span><span class="tech-pill">SAP Integration</span><span class="tech-pill">Análisis Financiero</span></div>
+      </div>
+      <p class="project-problem"><strong>⚠️ El problema:</strong> Uso de tablas pivote locales y gráficas hechas a mano en Excel para comparar el FOP contra el EBIT y dar seguimiento a costos operacionales (combustible, mantenimiento vehicular, vigilancia).</p>
+      <p class="project-solution"><strong>💡 Lo que construimos:</strong> Sistemas de reportería en la nube conectados directamente a SAP, sustituyendo archivos locales e integrando carátulas de alerta con Top 10 de unidades con gasto atípico.</p>
+      <div class="project-achievement"><strong>El resultado:</strong> Levantamiento de alertas inmediatas sobre desviaciones financieras que disparan conversaciones directas con los operadores responsables.</div>
+    </div>
+
+    <div class="project-item">
+      <div class="project-header">
+        <div>
+          <h3 class="project-title">Tablero MP — Mantenimientos preventivos y correctivos</h3>
+          <span class="project-client">CEMEX</span>
+        </div>
+        <div class="tech-pills"><span class="tech-pill">Power BI</span><span class="tech-pill">Microsoft Access</span><span class="tech-pill">SAP</span></div>
+      </div>
+      <p class="project-problem"><strong>⚠️ El problema:</strong> Falta de seguimiento centralizado al cumplimiento de mantenimientos preventivos y correctivos de la flota nacional de camiones revolvedores.</p>
+      <p class="project-solution"><strong>💡 Lo que construimos:</strong> Seguimiento por plaza, zona y región del país, con costo total y ponderado de cumplimiento por marca y módulo, alimentado desde una base en Access estructurada con datos de SAP.</p>
+      <div class="project-achievement"><strong>El resultado:</strong> Control presupuestal directo y visibilidad clara sobre la efectividad del programa de mantenimiento por región.</div>
+    </div>
+
+    <div class="project-item">
+      <div class="project-header">
+        <div>
+          <h3 class="project-title">Disponibilidad de equipos</h3>
+          <span class="project-client">CEMEX</span>
+        </div>
+        <div class="tech-pills"><span class="tech-pill">Power BI</span><span class="tech-pill">Microsoft Access</span><span class="tech-pill">SAP</span></div>
+      </div>
+      <p class="project-problem"><strong>⚠️ El problema:</strong> Dificultad para conocer de un vistazo el estado operativo real de la flota y clasificar las unidades paradas por mantenimientos o bajas.</p>
+      <p class="project-solution"><strong>💡 Lo que construimos:</strong> Estatus operativo de la flota de revolvedores clasificado en cinco conceptos, con conteo por año-modelo, distribución porcentual y desglose por zona.</p>
+      <div class="project-achievement"><strong>El resultado:</strong> Permite ver de un vistazo cuántas unidades están realmente operando frente a las detenidas por mantenimiento, correctivo o baja.</div>
+    </div>
+
+    <div class="project-item">
+      <div class="project-header">
+        <div>
+          <h3 class="project-title">Portal interno de Reportes y Proyectos</h3>
+          <span class="project-client">CEMEX</span>
+        </div>
+      </div>
+      <p class="project-body">Sitio en SharePoint que centraliza la reportería del equipo de costos: menú de navegación, subpáginas por tema y tableros de Power BI embebidos. Un solo destino de información para toda la VP, eliminando la circulación dispersa de archivos por correo.</p>
+    </div>
+
+
+    <div class="project-item">
+      <div class="project-header">
+        <div>
+          <h3 class="project-title">Migración de bases históricas a SQL</h3>
+          <span class="project-client">CEMEX · 2022–2023</span>
+        </div>
+      </div>
+      <p class="project-body">Consolidación de información dispersa en archivos Excel desde 2014 hasta 2022 en una base SQL, al superar el límite de consulta de las hojas de cálculo.</p>
+    </div>
+
+    <div class="project-item">
+      <div class="project-header">
+        <div>
+          <h3 class="project-title">Automatización de descargas SAP</h3>
+          <span class="project-client">CEMEX · 2023</span>
+        </div>
+      </div>
+      <p class="project-body">Desarrollo de macros que ejecutan la extracción de transacciones de SAP con condiciones predefinidas, dejando listo el reporte con un solo botón.</p>
+    </div>
+
+    <div class="project-item">
+      <div class="project-header">
+        <div>
+          <h3 class="project-title">Seguimiento de Órdenes de Compra</h3>
+          <span class="project-client">CEMEX</span>
+        </div>
+      </div>
+      <p class="project-body">Tablero interactivo para auditar el comportamiento de las órdenes de compra del área de mantenimiento a partir de transacciones extraídas de SAP.</p>
+    </div>
+
+    <div class="project-item">
+      <div class="project-header">
+        <div>
+          <h3 class="project-title">Balance de Costos</h3>
+          <span class="project-client">CEMEX · 2022–2023</span>
+        </div>
+      </div>
+      <p class="project-body">Resumen de costos por tipo con línea de tendencia para observar y auditar el comportamiento financiero a lo largo del año.</p>
+    </div>
+
+    <div style="margin: 48px 0 24px 0; border-top: 1px solid var(--line); padding-top: 36px;">
+      <span class="service-tag-mono" style="display:block; margin-bottom:16px;">03 — PAPALOTE MUSEO DEL NIÑO MONTERREY</span>
+    </div>
+
+    <div class="project-item">
+      <div class="project-header">
+        <div>
+          <h3 class="project-title">Desempeño Operativo</h3>
+          <span class="project-client">Papalote Museo del Niño Monterrey</span>
+        </div>
+        <div class="tech-pills"><span class="tech-pill">Power BI</span><span class="tech-pill">Definición de KPIs</span><span class="tech-pill">Diseño Visual</span></div>
+      </div>
+      <p class="project-problem"><strong>⚠️ El problema:</strong> Existían bases de datos aisladas sin un modelo analítico definido para medir el rendimiento de la operación y el comportamiento del público visitante.</p>
+      <p class="project-solution"><strong>💡 Lo que construimos:</strong> Definición de indicadores desde cero alineados a la identidad visual del museo: volumen de visitantes, ingreso por visitante, margen de utilidad, composición de ingresos por fuente, costos por tipo y ranking de días con mayor ingreso.</p>
+      <div class="project-achievement"><strong>El resultado:</strong> Estructuración analítica completa para el control financiero y operativo del museo.</div>
+    </div>
+
+    <div style="margin: 48px 0 24px 0; border-top: 1px solid var(--line); padding-top: 36px;">
+      <span class="service-tag-mono" style="display:block; margin-bottom:16px;">04 — CAJA BUENOS AIRES</span>
+    </div>
+
+    <div class="project-item">
+      <div class="project-header">
+        <div>
+          <h3 class="project-title">Reportes Financieros</h3>
+          <span class="project-client">Caja Buenos Aires</span>
+        </div>
+      </div>
+      <p class="project-body">Automatización de la consolidación de cartera, estados operativos y reportes de cumplimiento financiero con alertas en tiempo real.</p>
+    </div>
+
+
+  </section>
+
+  <!-- VISTA 5: CONTACTO -->
+  <section id="v-contacto" class="view">
+    <div class="section-header">
+      <span class="tag">Cotización & Redes</span>
+      <h2 style="font-family:'Space Grotesk'; font-size:36px; font-weight:800;">Cotiza tu proyecto</h2>
+    </div>
+
+    <div class="contact-layout">
+      <div class="card-pro">
+        <h3 class="card-title" style="margin-bottom:16px;">Solicita tu diagnóstico</h3>
+        <form id="contactForm" style="display:flex; flex-direction:column; gap:16px;">
+          <label class="sr-only" for="contactName">Nombre completo</label>
+          <input id="contactName" name="name" type="text" placeholder="Nombre completo" autocomplete="name" required>
+          <label class="sr-only" for="contactEmail">Correo electrónico corporativo</label>
+          <input id="contactEmail" name="email" type="email" placeholder="Correo electrónico corporativo" autocomplete="email" required>
+          <label class="sr-only" for="contactMessage">Detalles del proyecto</label>
+          <textarea id="contactMessage" name="message" rows="4" placeholder="Cuéntanos brevemente sobre tu proyecto o las fuentes de datos que deseas automatizar" required></textarea>
+          <button class="cta-btn" type="submit" style="display:block; width:100%; padding:14px; font-size:14px;">Enviar solicitud →</button>
+          <p id="formStatus" class="form-status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div>
+        <h3 class="card-title" style="font-size:20px; margin-bottom:14px;">Conéctate con nosotros</h3>
+        <div class="social-grid-mini">
+          
+          <div class="social-card-mini">
+            <div class="social-info-group">
+              <div class="social-icon-box">
+                <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+              </div>
+              <div><h4>Instagram</h4><span style="font-family:'JetBrains Mono'; font-size:12px; color:var(--text-muted);">@mexdata_</span></div>
+            </div>
+            <a href="https://www.instagram.com/mexdata_/" target="_blank" rel="noopener noreferrer" style="color:var(--accent-primary); text-decoration:none; font-weight:700; font-size:13px;">Ver perfil →</a>
+          </div>
+
+          <div class="social-card-mini">
+            <div class="social-info-group">
+              <div class="social-icon-box">
+                <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+              </div>
+              <div><h4>TikTok</h4><span style="font-family:'JetBrains Mono'; font-size:12px; color:var(--text-muted);">@mexdataconsulting</span></div>
+            </div>
+            <a href="https://www.tiktok.com/@mexdataconsulting" target="_blank" rel="noopener noreferrer" style="color:var(--accent-primary); text-decoration:none; font-weight:700; font-size:13px;">Ver contenido →</a>
+          </div>
+
+          <div class="social-card-mini">
+            <div class="social-info-group">
+              <div class="src-icon-box social-icon-box">
+                <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+              </div>
+              <div><h4>LinkedIn</h4><span style="font-family:'JetBrains Mono'; font-size:12px; color:var(--text-muted);">MEXDATA</span></div>
+            </div>
+            <a href="https://www.linkedin.com/company/mexdata" target="_blank" rel="noopener noreferrer" style="color:var(--accent-primary); text-decoration:none; font-weight:700; font-size:13px;">Conectar →</a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <div class="brand-logo-wrap" onclick="switchView('v-inicio')">
+      <img class="logo-light" src="assets/logo-light.png" alt="MEXDATA" decoding="async">
+      <img class="logo-dark" src="assets/logo-dark.png" alt="MEXDATA" decoding="async">
+    </div>
+    <p style="color:var(--text-muted); font-size:13px; font-weight:600;">MEXDATA © 2026 Todos los derechos reservados. Desarrollado por <a href="https://mexdata.netlify.app" style="color:var(--accent-primary);">MEXDATA</a> · <a href="privacidad.html" style="color:var(--accent-primary);">Aviso de privacidad</a></p>
+  </div>
+</footer>
+
+<a class="whatsapp-float" href="https://wa.me/5218139186020?text=Hola%20MEXDATA%2C%20me%20gustar%C3%ADa%20conocer%20m%C3%A1s%20sobre%20sus%20servicios." target="_blank" rel="noopener noreferrer" aria-label="Contactar a MEXDATA por WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.83 3 3 8.83 3 16c0 2.3.6 4.54 1.75 6.5L3 29l6.67-1.72A12.95 12.95 0 0 0 16 29c7.17 0 13-5.83 13-13S23.17 3 16 3Zm0 23.67c-2.05 0-4.06-.55-5.8-1.6l-.42-.25-3.96 1.02 1.06-3.86-.28-.4A10.59 10.59 0 0 1 5.33 16C5.33 10.12 10.12 5.33 16 5.33S26.67 10.12 26.67 16 21.88 26.67 16 26.67Zm5.86-7.98c-.32-.16-1.9-.94-2.2-1.05-.3-.1-.52-.16-.74.16-.22.32-.85 1.05-1.04 1.26-.19.21-.39.24-.71.08-1.9-.95-3.14-1.7-4.39-3.85-.33-.57.33-.53.94-1.77.11-.22.05-.41-.03-.57-.08-.16-.74-1.78-1.01-2.44-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.57.08-.87.41-.3.32-1.14 1.11-1.14 2.7s1.17 3.13 1.33 3.34c.16.21 2.3 3.51 5.57 4.93.78.34 1.39.54 1.86.69.78.25 1.49.21 2.05.13.63-.09 1.9-.78 2.17-1.53.27-.76.27-1.4.19-1.53-.08-.14-.29-.22-.61-.38Z"/></svg>
+  <span>Escríbenos por WhatsApp</span>
+</a>
+
+<script>
+  function switchView(viewId, updateHistory = true){
+    document.querySelectorAll('.view').forEach(function(v){ v.classList.remove('active'); });
+    document.querySelectorAll('.nav-btn').forEach(function(b){ b.classList.remove('active'); });
+
+    var targetView = document.getElementById(viewId);
+    if(targetView) {
+      targetView.classList.add('active');
+      targetView.setAttribute('tabindex', '-1');
+    }
+    
+    var activeBtn = document.getElementById('btn-' + viewId);
+    if(activeBtn) activeBtn.classList.add('active');
+    document.querySelectorAll('.nav-btn').forEach(function(b){ b.removeAttribute('aria-current'); });
+    if(activeBtn) activeBtn.setAttribute('aria-current', 'page');
+
+    var navMenu = document.getElementById('navMenu');
+    if(navMenu) navMenu.classList.remove('open');
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if(updateHistory && history.pushState) history.pushState(null, '', '#' + viewId.replace('v-', ''));
+    window.mexdataAnalytics = window.mexdataAnalytics || [];
+    window.mexdataAnalytics.push({ event: 'section_view', section: viewId.replace('v-', '') });
+  }
+
+  function toggleMobileMenu(){
+    var menu = document.getElementById('navMenu');
+    if(menu) menu.classList.toggle('open');
+  }
+
+  const sunSvg = `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2" x2="12" y2="4"></line><line x1="12" y1="20" x2="12" y2="22"></line><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line><line x1="2" y1="12" x2="4" y2="12"></line><line x1="20" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"></line><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line></svg>`;
+  
+  const moonSvg = `<svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
+
+  function toggleTheme(){
+    var html = document.documentElement;
+    var desktopIcon = document.getElementById('themeIconDesktop');
+    var mobileIcon = document.getElementById('themeIconMobile');
+    
+    if(html.getAttribute('data-theme') === 'dark'){
+      html.setAttribute('data-theme', 'light');
+      if(desktopIcon) desktopIcon.innerHTML = moonSvg;
+      if(mobileIcon) mobileIcon.innerHTML = moonSvg;
+    } else {
+      html.setAttribute('data-theme', 'dark');
+      if(desktopIcon) desktopIcon.innerHTML = sunSvg;
+      if(mobileIcon) mobileIcon.innerHTML = sunSvg;
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", function() {
+    document.querySelectorAll('.nav-btn').forEach(function(button) {
+      button.setAttribute('type', 'button');
+    });
+    var requestedView = window.location.hash ? 'v-' + window.location.hash.slice(1) : 'v-inicio';
+    if(document.getElementById(requestedView)) switchView(requestedView, false);
+
+    window.addEventListener('popstate', function() {
+      var viewFromUrl = window.location.hash ? 'v-' + window.location.hash.slice(1) : 'v-inicio';
+      if(document.getElementById(viewFromUrl)) switchView(viewFromUrl, false);
+    });
+
+    var contactForm = document.getElementById('contactForm');
+    var formStatus = document.getElementById('formStatus');
+    if(contactForm) contactForm.addEventListener('submit', function(event) {
+      event.preventDefault();
+      var name = document.getElementById('contactName').value.trim();
+      var email = document.getElementById('contactEmail').value.trim();
+      var message = document.getElementById('contactMessage').value.trim();
+      var subject = encodeURIComponent('Nueva solicitud desde mexdata.com.mx');
+      var body = encodeURIComponent('Nombre: ' + name + '\nCorreo: ' + email + '\n\nProyecto:\n' + message);
+      if(formStatus) formStatus.textContent = 'Abriendo tu aplicación de correo para enviar la solicitud.';
+      window.location.href = 'mailto:gadiel.pena@mexdata.com.mx?subject=' + subject + '&body=' + body;
+      window.mexdataAnalytics = window.mexdataAnalytics || [];
+      window.mexdataAnalytics.push({ event: 'contact_form_started' });
+    });
+  });
+</script>
+
+</body>
+</html>
